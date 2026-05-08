@@ -1,0 +1,29 @@
+.landing-layout {
+  position: relative;
+  min-height: 100vh;
+
+  .landing-layout-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+
+  .landing-layout-header {
+    position: fixed;
+    top: 44px;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    mix-blend-mode: difference;
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+
+  .landing-layout-content {
+    position: relative;
+  }
+}

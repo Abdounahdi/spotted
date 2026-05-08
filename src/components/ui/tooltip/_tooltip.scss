@@ -1,0 +1,128 @@
+.tooltip-content {
+  z-index: 50;
+  width: fit-content;
+  border-radius: 6px;
+  background: var(--foreground);
+  color: var(--background);
+  padding: 6px 12px;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.4;
+  transform-origin: var(--radix-tooltip-content-transform-origin);
+
+  &[data-state="delayed-open"] {
+    animation: fade-in 150ms ease-out, zoom-in 150ms ease-out;
+  }
+
+  &[data-state="closed"] {
+    animation: fade-out 150ms ease-in, zoom-out 150ms ease-in;
+  }
+
+  &[data-side="bottom"] {
+    animation: fade-in 150ms ease-out, slide-in-from-top 150ms ease-out;
+  }
+
+  &[data-side="left"] {
+    animation: fade-in 150ms ease-out, slide-in-from-right 150ms ease-out;
+  }
+
+  &[data-side="right"] {
+    animation: fade-in 150ms ease-out, slide-in-from-left 150ms ease-out;
+  }
+
+  &[data-side="top"] {
+    animation: fade-in 150ms ease-out, slide-in-from-bottom 150ms ease-out;
+  }
+
+  .tooltip-arrow {
+    z-index: 50;
+    width: 10px;
+    height: 10px;
+    background: var(--foreground);
+    fill: var(--foreground);
+    border-radius: 2px;
+    transform: translateY(calc(-50% - 2px)) rotate(45deg);
+  }
+
+  &.tooltip-content-destructive {
+    background: var(--destructive);
+    color: var(--destructive-foreground);
+
+    .tooltip-arrow {
+      background: var(--destructive);
+      fill: var(--destructive);
+    }
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes zoom-in {
+  from {
+    transform: scale(0.95);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes zoom-out {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(0.95);
+  }
+}
+
+@keyframes slide-in-from-top {
+  from {
+    transform: translateY(-8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-from-bottom {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-from-left {
+  from {
+    transform: translateX(-8px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-from-right {
+  from {
+    transform: translateX(8px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}

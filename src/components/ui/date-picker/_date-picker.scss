@@ -1,0 +1,27 @@
+.date-picker {
+  .date-picker-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .date-picker-label {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .date-picker-button {
+    justify-content: space-between;
+    padding: 8px 12px;
+
+    .placeholder {
+      color: var(--popover-foreground);
+    }
+  }
+
+  .date-picker-popover-content {
+    width: auto;
+    overflow: hidden;
+    padding: 0;
+  }
+}

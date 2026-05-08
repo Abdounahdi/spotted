@@ -1,0 +1,127 @@
+.command {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  display: flex;
+  height: 100%;
+  width: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 6px;
+
+  [data-slot="command-input-wrapper"] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    padding: 0 12px;
+    height: 36px;
+
+    [data-slot="command-input"] {
+      display: flex;
+      height: 40px;
+      width: 100%;
+      border-radius: 6px;
+      background-color: transparent;
+      padding: 12px 0;
+      font-size: 14px;
+      outline: none;
+      border: none;
+
+      &::placeholder {
+        color: var(--popover-foreground);
+      }
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+    }
+  }
+
+  [data-slot="command-list"] {
+    max-height: 300px;
+    scroll-padding: 4px 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 4px;
+  }
+
+  [data-slot="command-empty"] {
+    padding: 24px 0;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  [data-slot="command-group"] {
+    color: var(--foreground);
+    overflow: hidden;
+    padding: 4px;
+
+    [cmdk-group-heading] {
+      color: var(--muted-foreground);
+      padding: 8px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    &:not([hidden]) ~ [data-slot="command-group"] {
+      padding-top: 0;
+    }
+  }
+
+  [data-slot="command-separator"] {
+    background-color: var(--border);
+    margin-left: -4px;
+    margin-right: -4px;
+    height: 1px;
+  }
+
+  [data-slot="command-item"] {
+    position: relative;
+    display: flex;
+    cursor: default;
+    align-items: center;
+    gap: 8px;
+    border-radius: 4px;
+    padding: 8px;
+    font-size: 14px;
+    outline: none;
+    user-select: none;
+
+    &[data-selected="true"] {
+      background-color: var(--accent);
+      color: var(--accent-foreground);
+    }
+
+    &[data-disabled="true"] {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    svg {
+      pointer-events: none;
+      flex-shrink: 0;
+
+      &:not([class*="text-"]) {
+        color: var(--muted-foreground);
+      }
+
+      &:not([class*="size-"]) {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+
+  [data-slot="command-shortcut"] {
+    color: var(--muted-foreground);
+    margin-left: auto;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+}
+
+.command-dialog-content {
+  overflow: hidden;
+  padding: 0;
+}

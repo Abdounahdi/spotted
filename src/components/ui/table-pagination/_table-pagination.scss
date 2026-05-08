@@ -1,0 +1,39 @@
+.table-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 0 16px;
+  margin-top: 16px;
+  border-top: 1px solid var(--border);
+
+  .table-pagination-center {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    .table-pagination-pages {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+
+      .table-pagination-ellipsis {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+        color: var(--muted-foreground);
+      }
+    }
+
+    .table-pagination-page-size {
+      display: flex;
+      align-items: center;
+
+      .table-pagination-page-size-select {
+        min-width: 120px;
+      }
+    }
+  }
+}

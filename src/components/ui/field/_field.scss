@@ -1,0 +1,75 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+
+  .field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--foreground);
+    margin-bottom: 0;
+  }
+
+  .field-description {
+    font-size: 12px;
+    color: var(--muted-foreground);
+    margin: 0;
+    line-height: 1.5;
+
+    a {
+      color: var(--foreground);
+      text-decoration: underline;
+      text-decoration-skip-ink: auto;
+
+      &:hover {
+        text-decoration: none;
+      }
+    }
+
+    &.destructive {
+      color: var(--destructive);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 4px;
+    }
+  }
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field-group-row {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  justify-content: var(--justify-content);
+}
+
+.field-separator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0;
+
+  .field-separator-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .field-separator-text {
+    font-size: 13px;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+  }
+}
+
+.field-separator-no-gap {
+  gap: 0;
+}

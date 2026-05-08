@@ -1,0 +1,108 @@
+.toaster {
+  font-family: inherit !important;
+
+  [data-sonner-toast] {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    padding: 16px !important;
+    background: var(--card) !important;
+    color: var(--foreground) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+    font-size: 16px !important;
+    min-width: 320px !important;
+    max-width: 420px !important;
+    max-height: fit-content !important;
+    min-height: fit-content !important;
+
+    [data-icon] {
+      width: 24px !important;
+      height: 24px !important;
+
+      svg {
+        width: 24px !important;
+        height: 24px !important;
+      }
+    }
+
+    [data-title] {
+      font-size: 14px !important;
+      font-weight: 600 !important;
+    }
+
+    [data-description] {
+      color: var(--muted-foreground) !important;
+      font-size: 16px !important;
+    }
+
+    [data-button] {
+      padding: 8px 16px !important;
+      border-radius: 6px !important;
+      font-size: 14px !important;
+      font-weight: 600 !important;
+      cursor: pointer !important;
+      transition: all 150ms ease !important;
+      border: none !important;
+      outline: none !important;
+
+      &:active {
+        transform: scale(0.98) !important;
+      }
+    }
+
+    [data-action] {
+      background: var(--primary) !important;
+      color: var(--primary-foreground) !important;
+
+      &:hover {
+        opacity: 0.9 !important;
+      }
+    }
+
+    [data-cancel] {
+      background: var(--muted) !important;
+      color: var(--muted-foreground) !important;
+      border: 1px solid var(--border) !important;
+
+      &:hover {
+        background: var(--accent) !important;
+        color: var(--accent-foreground) !important;
+      }
+    }
+  }
+
+  [data-sonner-toast][data-type="success"] {
+    border-left: 4px solid var(--chart-5) !important;
+
+    [data-icon] {
+      color: var(--chart-5) !important;
+    }
+  }
+
+  [data-sonner-toast][data-type="error"] {
+    border-left: 4px solid var(--destructive) !important;
+
+    [data-icon] {
+      color: var(--destructive) !important;
+    }
+  }
+
+  [data-sonner-toast][data-type="warning"] {
+    border-left: 4px solid var(--accent) !important;
+
+    [data-icon] {
+      color: var(--accent) !important;
+    }
+  }
+
+  [data-sonner-toast][data-type="info"] {
+    border-left: 4px solid var(--primary) !important;
+
+    [data-icon] {
+      color: var(--primary) !important;
+    }
+  }
+}

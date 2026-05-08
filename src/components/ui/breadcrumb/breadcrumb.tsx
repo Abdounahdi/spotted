@@ -1,0 +1,92 @@
+import Link from 'next/link'
+import * as React from 'react'
+import { Icon } from '@/components/ui/icon'
+import { cn } from '@/lib/cn'
+
+const Breadcrumb = React.forwardRef<
+  HTMLElement,
+  React.ComponentPropsWithoutRef<'nav'> & {
+    separator?: React.ReactNode
+  }
+>(({ className, ...props }, ref) => (
+  <nav ref={ref} aria-label='breadcrumb' className={cn('breadcrumb', className)} {...props} />
+))
+Breadcrumb.displayName = 'Breadcrumb'
+
+const BreadcrumbList = React.forwardRef<HTMLOListElement, React.ComponentPropsWithoutRef<'ol'>>(
+  ({ className, ...props }, ref) => (
+    <ol ref={ref} className={cn('breadcrumb-list', className)} {...props} />
+  )
+)
+BreadcrumbList.displayName = 'BreadcrumbList'
+
+const BreadcrumbItem = React.forwardRef<HTMLLIElement, React.ComponentPropsWithoutRef<'li'>>(
+  ({ className, ...props }, ref) => (
+    <li ref={ref} className={cn('breadcrumb-item', className)} {...props} />
+  )
+)
+BreadcrumbItem.displayName = 'BreadcrumbItem'
+
+const BreadcrumbLink = React.forwardRef<
+  HTMLAnchorElement,
+  React.ComponentPropsWithoutRef<'a'> & {
+    asChild?: boolean
+    href?: string
+  }
+>(({ asChild, className, href, children, ...props }, ref) => {
+  if (href) {
+    return (
+      <Link href={href} ref={ref} className={cn('breadcrumb-link', className)} {...props}>
+        {children}
+      </Link>
+    )
+  }
+
+  return (
+    <span ref={ref} className={cn('breadcrumb-link', className)} {...props}>
+      {children}
+    </span>
+  )
+})
+BreadcrumbLink.displayName = 'BreadcrumbLink'
+
+const BreadcrumbPage = React.forwardRef<HTMLSpanElement, React.ComponentPropsWithoutRef<'span'>>(
+  ({ className, ...props }, ref) => (
+    <span ref={ref} aria-current='page' className={cn('breadcrumb-page', className)} {...props} />
+  )
+)
+BreadcrumbPage.displayName = 'BreadcrumbPage'
+
+const BreadcrumbSeparator = ({ children, className, ...props }: React.ComponentProps<'li'>) => (
+  <li
+    role='presentation'
+    aria-hidden='true'
+    className={cn('breadcrumb-separator', className)}
+    {...props}
+  >
+    {children ?? <Icon name='ArrowRight01' size={14} strokeWidth={2} color='currentColor' />}
+  </li>
+)
+BreadcrumbSeparator.displayName = 'BreadcrumbSeparator'
+
+const BreadcrumbEllipsis = ({ className, ...props }: React.ComponentProps<'span'>) => (
+  <span
+    role='presentation'
+    aria-hidden='true'
+    className={cn('breadcrumb-ellipsis', className)}
+    {...props}
+  >
+    <Icon name='More01' size={16} strokeWidth={2} color='currentColor' />
+  </span>
+)
+BreadcrumbEllipsis.displayName = 'BreadcrumbEllipsis'
+
+export {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  BreadcrumbEllipsis,
+}

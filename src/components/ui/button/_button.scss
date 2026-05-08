@@ -1,0 +1,105 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 150ms ease;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  padding: 10px 16px;
+  height: 36px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+.button-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+
+  &:hover:not(:disabled) {
+    background: var(--muted);
+  }
+}
+
+.button-outline-hover-secondary {
+  &:hover:not(:disabled) {
+    background: var(--accent);
+  }
+}
+
+.button-ghost {
+  background: transparent;
+  color: var(--foreground);
+
+  &:hover:not(:disabled) {
+    background: var(--muted);
+  }
+}
+
+.button-destructive {
+  background: var(--destructive);
+  color: var(--destructive-foreground);
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+}
+
+.button-secondary {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+}
+
+.button-active {
+  background: rgb(from var(--primary) r g b / 0.5);
+  color: var(--primary-foreground);
+  border: 1px solid var(--primary);
+
+  &:hover:not(:disabled) {
+    opacity: 1;
+  }
+}
+
+.button-sm {
+  height: 32px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.button-lg {
+  height: 44px;
+  padding: 12px 20px;
+  font-size: 16px;
+}
+
+.button-icon {
+  width: 28px;
+  max-width: 28px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0;
+}

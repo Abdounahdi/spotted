@@ -1,0 +1,128 @@
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(0, 0, 0, 0.5);
+
+  &[data-state="open"] {
+    animation: fade-in 0.2s ease-out;
+  }
+
+  &[data-state="closed"] {
+    animation: fade-out 0.2s ease-out;
+  }
+}
+
+.drawer-content {
+  background-color: var(--background);
+  position: fixed;
+  z-index: 50;
+  display: flex;
+  height: auto;
+  flex-direction: column;
+
+  &[data-vaul-drawer-direction="top"] {
+    inset-inline: 0;
+    top: 0;
+    margin-bottom: 24px;
+    max-height: 80vh;
+    border-radius: 0 0 8px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  &[data-vaul-drawer-direction="bottom"] {
+    inset-inline: 0;
+    bottom: 0;
+    margin-top: 24px;
+    max-height: 80vh;
+    border-radius: 8px 8px 0 0;
+    border-top: 1px solid var(--border);
+  }
+
+  &[data-vaul-drawer-direction="right"] {
+    inset-block: 0;
+    right: 0;
+    width: 460px;
+    border-left: 1px solid var(--border);
+
+    @media (max-width: 640px) {
+      max-width: 384px;
+    }
+  }
+
+  &[data-vaul-drawer-direction="left"] {
+    inset-block: 0;
+    left: 0;
+    width: 460px;
+    border-right: 1px solid var(--border);
+
+    @media (max-width: 640px) {
+      max-width: 384px;
+    }
+  }
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+
+  &[data-vaul-drawer-direction="bottom"] {
+    text-align: center;
+  }
+
+  &[data-vaul-drawer-direction="top"] {
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    gap: 6px;
+
+    &[data-vaul-drawer-direction="bottom"] {
+      text-align: left;
+    }
+
+    &[data-vaul-drawer-direction="top"] {
+      text-align: left;
+    }
+  }
+}
+
+.drawer-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.drawer-title {
+  color: var(--foreground);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.drawer-description {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}

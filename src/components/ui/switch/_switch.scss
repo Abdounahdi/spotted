@@ -1,0 +1,65 @@
+.switch {
+  display: inline-flex;
+  height: 18px;
+  width: 32px;
+  flex-shrink: 0;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: all 0.2s;
+  outline: none;
+
+  &[data-state="checked"] {
+    background-color: var(--primary);
+  }
+
+  &[data-state="unchecked"] {
+    background-color: var(--input);
+  }
+
+  &:focus-visible {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px rgb(from var(--ring) r g b / 0.5);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &[data-state="unchecked"] {
+      background-color: rgb(from var(--input) r g b / 0.8);
+    }
+  }
+
+  .switch-thumb {
+    background-color: var(--background);
+    pointer-events: none;
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    box-shadow: none;
+    transition: transform 0.2s;
+
+    &[data-state="checked"] {
+      transform: translateX(calc(100% - 2px));
+    }
+
+    &[data-state="unchecked"] {
+      transform: translateX(0);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      &[data-state="unchecked"] {
+        background-color: var(--foreground);
+      }
+
+      &[data-state="checked"] {
+        background-color: var(--primary-foreground);
+      }
+    }
+  }
+}
